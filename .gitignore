@@ -1,0 +1,8 @@
+env/
+__pycache__/
+*.pyc
+*.pkl
+*.pth
+*.h5
+*.db
+.DS_Store
