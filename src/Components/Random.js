@@ -1,0 +1,44 @@
+import React, { useEffect, useRef, useState } from 'react';
+import './CSS/Random.css';
+
+const Random = () => {
+  const blockRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      }
+    );
+
+    if (blockRef.current) {
+      observer.observe(blockRef.current);
+    }
+
+    return () => {
+      if (blockRef.current) {
+        observer.unobserve(blockRef.current);
+      }
+    };
+  }, []);
+
+  return (
+    <div ref={blockRef} className={`random-container ${isVisible ? 'visible' : ''}`}>
+      <div className="content-block">
+        <h2 className="random-title">Welcome to the Research Assistant</h2>
+        <p className="random-paragraph">
+          This tool helps you extract information from research papers and provides tools to critically analyze and apply them to your writing. Sign up now and try it for free!
+        </p>
+        
+      </div>
+    </div>
+  );
+};
+
+export default Random;
